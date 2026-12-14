@@ -44,5 +44,6 @@
       "type": "http",
       "url": "https://tagmanager.hireotto.com/mcp"
     }
-  }
+  },
+  "icon": "./.claude-plugin/icon.png"
 }
