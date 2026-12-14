@@ -1,0 +1,48 @@
+{
+  "name": "hireotto-marketing-skills",
+  "displayName": "HireOtto Marketing Skills",
+  "description": "Marketing workflows for Google Ads, LinkedIn Ads, GA4, Search Console and Google Tag Manager. Review campaign performance, budget pacing, account health, organic rankings and conversion tracking with live authorized data through HireOtto's hosted MCP connectors. Includes nine skills; no local scripts or hooks.",
+  "version": "1.0.0",
+  "author": {
+    "name": "HireOtto",
+    "url": "https://hireotto.com"
+  },
+  "homepage": "https://hireotto.com",
+  "privacyPolicyUrl": "https://hireotto.com/privacy-policy",
+  "termsOfServiceUrl": "https://hireotto.com/terms",
+  "supportUrl": "https://hireotto.com/contact",
+  "documentationUrl": "https://docs.hireotto.com/quickstart",
+  "repository": "https://github.com/Suyashc1295/hireotto-marketing-skills",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "google-ads",
+    "linkedin-ads",
+    "ga4",
+    "google-tag-manager",
+    "search-console",
+    "ppc",
+    "analytics",
+    "conversion-tracking",
+    "seo"
+  ],
+  "skills": "./skills",
+  "mcpServers": {
+    "hireotto-google-ads": {
+      "type": "http",
+      "url": "https://googleads.hireotto.com/mcp"
+    },
+    "hireotto-linkedin-ads": {
+      "type": "http",
+      "url": "https://linkedinads.hireotto.com/mcp"
+    },
+    "hireotto-ga4": {
+      "type": "http",
+      "url": "https://ga4.hireotto.com/mcp"
+    },
+    "hireotto-tag-manager": {
+      "type": "http",
+      "url": "https://tagmanager.hireotto.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "{{EXPORT_TIME_UTC}}",
+  "containerVersion": {
+    "path": "accounts/{{ACCOUNT_ID}}/containers/{{CONTAINER_ID}}/versions/0",
+    "accountId": "{{ACCOUNT_ID}}",
+    "containerId": "{{CONTAINER_ID}}",
+    "containerVersionId": "0",
+    "name": "HireOtto Tracking Blueprint",
+    "description": "Review-first GTM import generated from an approved tracking blueprint.",
+    "container": {
+      "path": "accounts/{{ACCOUNT_ID}}/containers/{{CONTAINER_ID}}",
+      "accountId": "{{ACCOUNT_ID}}",
+      "containerId": "{{CONTAINER_ID}}",
+      "name": "{{CONTAINER_NAME}}",
+      "publicId": "{{GTM_PUBLIC_ID}}",
+      "usageContext": ["WEB"]
+    },
+    "folder": [
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "folderId": "1",
+        "name": "Core Setup"
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "folderId": "2",
+        "name": "Primary Conversions"
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "folderId": "3",
+        "name": "Secondary Events"
+      }
+    ],
+    "variable": [
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "variableId": "10",
+        "name": "Variable - GA4 Measurement ID",
+        "type": "c",
+        "parameter": [
+          {"type": "template", "key": "value", "value": "{{GA4_MEASUREMENT_ID}}"}
+        ],
+        "formatValue": {}
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "variableId": "11",
+        "name": "Variable - Ads Conversion ID",
+        "type": "c",
+        "parameter": [
+          {"type": "template", "key": "value", "value": "{{ADS_CONVERSION_ID}}"}
+        ],
+        "formatValue": {}
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "variableId": "12",
+        "name": "Variable - Ads Conversion Label - Primary",
+        "type": "c",
+        "parameter": [
+          {"type": "template", "key": "value", "value": "{{ADS_CONVERSION_LABEL}}"}
+        ],
+        "formatValue": {}
+      }
+    ],
+    "trigger": [
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "triggerId": "20",
+        "name": "Trigger - All Pages",
+        "type": "pageview"
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "triggerId": "21",
+        "name": "Trigger - {{PRIMARY_EVENT_NAME}}",
+        "type": "customEvent",
+        "customEventFilter": [
+          {
+            "type": "equals",
+            "parameter": [
+              {"type": "template", "key": "arg0", "value": "{{_event}}"},
+              {"type": "template", "key": "arg1", "value": "{{PRIMARY_DATA_LAYER_EVENT}}"}
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "triggerId": "22",
+        "name": "Trigger - Email Click",
+        "type": "linkClick",
+        "filter": [
+          {
+            "type": "contains",
+            "parameter": [
+              {"type": "template", "key": "arg0", "value": "{{Click URL}}"},
+              {"type": "template", "key": "arg1", "value": "mailto:"}
+            ]
+          }
+        ],
+        "waitForTags": {"type": "boolean", "value": "false"},
+        "checkValidation": {"type": "boolean", "value": "false"},
+        "waitForTagsTimeout": {"type": "template", "value": "2000"},
+        "uniqueTriggerId": {"type": "template"}
+      }
+    ],
+    "tag": [
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "tagId": "30",
+        "name": "GA4 - Google Tag - All Pages",
+        "type": "googtag",
+        "parameter": [
+          {"type": "template", "key": "tagId", "value": "{{Variable - GA4 Measurement ID}}"}
+        ],
+        "firingTriggerId": ["20"],
+        "parentFolderId": "1",
+        "tagFiringOption": "oncePerEvent",
+        "monitoringMetadata": {"type": "map"},
+        "consentSettings": {"consentStatus": "notSet"}
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "tagId": "31",
+        "name": "Ads - Conversion Linker - All Pages",
+        "type": "gclidw",
+        "parameter": [
+          {"type": "boolean", "key": "enableCrossDomain", "value": "false"},
+          {"type": "boolean", "key": "enableUrlPassthrough", "value": "false"},
+          {"type": "boolean", "key": "enableCookieOverrides", "value": "false"}
+        ],
+        "firingTriggerId": ["20"],
+        "parentFolderId": "1",
+        "tagFiringOption": "oncePerEvent",
+        "monitoringMetadata": {"type": "map"},
+        "consentSettings": {"consentStatus": "notSet"}
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "tagId": "32",
+        "name": "GA4 - Event - {{PRIMARY_EVENT_NAME}}",
+        "type": "gaawe",
+        "parameter": [
+          {"type": "boolean", "key": "sendEcommerceData", "value": "false"},
+          {"type": "template", "key": "eventName", "value": "{{PRIMARY_EVENT_NAME}}"},
+          {"type": "template", "key": "measurementIdOverride", "value": "{{Variable - GA4 Measurement ID}}"}
+        ],
+        "firingTriggerId": ["21"],
+        "parentFolderId": "2",
+        "tagFiringOption": "oncePerEvent",
+        "monitoringMetadata": {"type": "map"},
+        "consentSettings": {"consentStatus": "notSet"}
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "tagId": "33",
+        "name": "Ads - Conversion - {{PRIMARY_EVENT_NAME}}",
+        "type": "awct",
+        "parameter": [
+          {"type": "boolean", "key": "enableNewCustomerReporting", "value": "false"},
+          {"type": "boolean", "key": "enableConversionLinker", "value": "true"},
+          {"type": "boolean", "key": "enableProductReporting", "value": "false"},
+          {"type": "boolean", "key": "enableShippingData", "value": "false"},
+          {"type": "template", "key": "conversionId", "value": "{{Variable - Ads Conversion ID}}"},
+          {"type": "template", "key": "conversionLabel", "value": "{{Variable - Ads Conversion Label - Primary}}"},
+          {"type": "boolean", "key": "rdp", "value": "false"}
+        ],
+        "firingTriggerId": ["21"],
+        "parentFolderId": "2",
+        "tagFiringOption": "oncePerEvent",
+        "monitoringMetadata": {"type": "map"},
+        "consentSettings": {"consentStatus": "notSet"}
+      },
+      {
+        "accountId": "{{ACCOUNT_ID}}",
+        "containerId": "{{CONTAINER_ID}}",
+        "tagId": "34",
+        "name": "GA4 - Event - Email Click",
+        "type": "gaawe",
+        "parameter": [
+          {"type": "boolean", "key": "sendEcommerceData", "value": "false"},
+          {"type": "template", "key": "eventName", "value": "email_click"},
+          {"type": "template", "key": "measurementIdOverride", "value": "{{Variable - GA4 Measurement ID}}"}
+        ],
+        "firingTriggerId": ["22"],
+        "parentFolderId": "3",
+        "tagFiringOption": "oncePerEvent",
+        "monitoringMetadata": {"type": "map"},
+        "consentSettings": {"consentStatus": "notSet"}
+      }
+    ],
+    "builtInVariable": [
+      {"accountId": "{{ACCOUNT_ID}}", "containerId": "{{CONTAINER_ID}}", "type": "pageUrl", "name": "Page URL"},
+      {"accountId": "{{ACCOUNT_ID}}", "containerId": "{{CONTAINER_ID}}", "type": "pagePath", "name": "Page Path"},
+      {"accountId": "{{ACCOUNT_ID}}", "containerId": "{{CONTAINER_ID}}", "type": "clickUrl", "name": "Click URL"},
+      {"accountId": "{{ACCOUNT_ID}}", "containerId": "{{CONTAINER_ID}}", "type": "clickText", "name": "Click Text"},
+      {"accountId": "{{ACCOUNT_ID}}", "containerId": "{{CONTAINER_ID}}", "type": "formId", "name": "Form ID"}
+    ]
+  }
+}
