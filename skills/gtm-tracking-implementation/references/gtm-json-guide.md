@@ -1,6 +1,6 @@
 # GTM JSON generation guide
 
-Use the bundled template as a historical export entity-shape reference and container shell. Generate a new finalized JSON file for each client; do not present the template itself as ready to import.
+Use the bundled template as a historical export entity-shape reference and container structure. Generate a new finalized JSON file for each client; do not present the template itself as ready to import.
 
 ## Required decisions
 
@@ -17,7 +17,7 @@ If a primary form, booking, sign-up, or purchase success signal is unknown, stop
 
 ## Adaptation rules
 
-- Replace every `{{PLACEHOLDER}}` token.
+- Replace every `{{PLACEHOLDER}}` with its verified value.
 - Set the destination account/container/public IDs and paths consistently.
 - Use an ISO-8601 UTC export time.
 - Clone event/trigger fragments as needed and allocate unique string IDs.

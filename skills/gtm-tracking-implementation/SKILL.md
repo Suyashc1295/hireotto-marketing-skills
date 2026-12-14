@@ -5,7 +5,7 @@ description: Plan and implement requested tracking changes in an explicit unpubl
 
 # GTM tracking implementation
 
-Use existing HireOtto GTM tools. No publishing or rollback. Do not invent an approval token, elicitation mechanism or persistence. Planning/preview requests do not mutate. When the user clearly requests implementation and the scope, target and success signal are sufficiently specified, execute within that intent; no mandatory second approval step. Ask only for material ambiguity or a consequential expansion beyond the request. Distinguish user intent from an API scope grant.
+Use existing HireOtto GTM tools. No publishing or rollback. Use actual user authorization and available host capabilities; do not invent approval records or stored history. Planning/preview requests do not mutate. When the user clearly requests implementation and the scope, target and success signal are sufficiently specified, execute within that intent; no mandatory second approval step. Ask only for material ambiguity or a consequential expansion beyond the request. Distinguish user intent from an API scope grant.
 
 ## 1. Establish requirements and inspect
 

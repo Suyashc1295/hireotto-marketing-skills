@@ -9,7 +9,7 @@ Use existing HireOtto Search Console tools only. This is a read-only workflow: n
 
 ## 1. Resolve the target
 
-- Identify the exact canonical page URL and Search Console property. Reuse the user's previously confirmed property and profile if available. Otherwise call `search_console_resources(action="list_sites")` once and choose a matching property; ask only if ambiguous. Prefer an accessible domain property when appropriate. Do not silently change URL variants (www, trailing slash, protocol).
+- Identify the exact canonical page URL and Search Console property. Reuse the user's previously confirmed property and profile if available. Otherwise call `search_console_resources(action="list_sites")` once and choose a matching property; ask only if ambiguous. Prefer an accessible domain property when appropriate. Do not silently change URL variants (host prefix, trailing slash, protocol).
 - If the URL is unclear or no results are returned, check the requested URL and optionally use `inspect_url` to verify Google's canonical. Explain and obtain agreement before changing the tracked URL. Keep profile, URL and filters consistent across runs.
 - Default to `web` search, all countries and all devices. Apply the user's requested country/device/keyword filters identically to both periods. Do not combine different search types or call multimodal/AI visibility ordinary web rankings.
 
@@ -26,16 +26,16 @@ For broad page monitoring, summarize each period from its returned daily rows: s
 
 ## 3. Retrieve page-specific queries
 
-Call `get_search_console_performance` once per period with these parameters (substitute dates, property and URL):
+Call `get_search_console_performance` once per period with these parameters (replace PROPERTY_ID and CANONICAL_PAGE_URL with the actual authorized property and exact page address; substitute the requested dates):
 
 ```json
 {
-  "site_url": "sc-domain:example.com",
+  "site_url": "PROPERTY_ID",
   "start_date": "YYYY-MM-DD",
   "end_date": "YYYY-MM-DD",
   "dimensions": ["query"],
   "search_type": "web",
-  "dimension_filter_groups": [{"groupType": "and", "filters": [{"dimension": "page", "operator": "equals", "expression": "https://example.com/product"}]}],
+  "dimension_filter_groups": [{"groupType": "and", "filters": [{"dimension": "page", "operator": "equals", "expression": "CANONICAL_PAGE_URL"}]}],
   "aggregation_type": "byPage",
   "data_state": "final",
   "output_mode": "summary",
@@ -47,7 +47,7 @@ Call `get_search_console_performance` once per period with these parameters (sub
 Add optional country/device filters to the same AND group. For multiple countries/devices use the documented `filterLists` shape. Pass `profile_id` if selected. Use the same settings in both periods except dates.
 
 - Read `data.meta`, `data.rows` and `next_start_row` (in metadata). A full page may have more data; a null next offset means no further page indicated. If necessary, page using the returned offset, keeping all other settings fixed; stop on an empty page, repeated offset or repeated rows. Search Console sorts most results by clicks, not by impressions or position; do not label a partial set as the highest-impression queries overall.
-- For broad reports or explicit export requests, prefer `summary_and_csv` with `export_limit=25000` and a modest inline limit. If the host can read the returned signed CSV, analyze its rows instead of repeatedly paging. Otherwise report the actual inline coverage and, if useful, fetch further summary pages. Never claim to have read an export that the host cannot access. The signed link expires; provide it only when useful to the user.
+- For broad reports or explicit export requests, prefer `summary_and_csv` with `export_limit=25000` and a modest inline limit. If the host can read the returned signed CSV, analyze its rows instead of repeatedly paging. Otherwise report the actual inline coverage and, if useful, fetch further summary pages. Never claim to have read an export that the host cannot access. CSV access expires; provide the export only when useful to the user.
 - Keep routine recurring reports compact: normally three performance calls for broad page monitoring (one daily page report plus two query reports, 15 credits at current pricing), or two for keyword-only comparisons (10 credits), excluding property discovery, optional freshness checks, pagination and deeper investigation. Avoid extra calls when the data already answers the question. For large pages, make the scope/cost of further pagination clear and avoid unlimited retrieval. API row limits and anonymized queries mean even a complete returned dataset is not all searches.
 - If the user wants specific keywords, use exact query filters or an appropriate escaped regex for a set of terms; retain the exact page filter. Keep each comparison's filters identical across periods. Whole-page totals must not be restricted to the keyword watchlist; label segmented totals clearly. Use the daily page report in section 2 rather than summing query rows.
 - On API error or access denial, report it and resolve access if needed. Do not invent data or keep retrying. No rows is not an API failure.
@@ -66,6 +66,6 @@ Output:
 1. Target URL, property, dates, search type, filters and coverage (rows retrieved in each period, any limits or incomplete data). State the observed or fallback finalized cutoff.
 2. Short summary: major improvements, declines and opportunities, with evidence. For broad page monitoring, show both periods' page-level clicks, impressions, CTR and average position, plus any meaningful daily trend supported by the returned rows. A chart is optional. Distinguish page totals from query subtotals; do not imply fixed SERP pages from average position.
 3. Compact query table sorted by relevant impact (impressions and meaningful movement), including previous/current position, improvement, impressions and clicks. For an explicit watchlist preserve every requested query, including those not observed.
-4. Optional export links and next actions if useful. Explain that Search Console position is an impression-based average, not a live SERP rank; geography, device and changing query mix affect it.
+4. Optional CSV exports and next actions if useful. Explain that Search Console position is an impression-based average, not a live SERP rank; geography, device and changing query mix affect it.
 
 For a recurring report, keep the URL, scope, comparison window, thresholds and output columns consistent. Do not create a schedule unless explicitly requested and the host supports it. Do not claim to store history; users may save reports in their own preferred location.

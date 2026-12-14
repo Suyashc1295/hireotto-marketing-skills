@@ -1,8 +1,8 @@
 {
   "name": "hireotto-marketing-skills",
   "displayName": "HireOtto Marketing Skills",
-  "description": "Marketing workflows for Google Ads, LinkedIn Ads, GA4, Search Console and Google Tag Manager. Review campaign performance, budget pacing, account health, organic rankings and conversion tracking with live authorized data through HireOtto's hosted MCP connectors. Includes nine skills; no local scripts or hooks.",
-  "version": "1.0.0",
+  "description": "Marketing workflows for Google Ads, LinkedIn Ads, GA4, Search Console and Google Tag Manager. Review campaign performance, budget pacing, account health, organic rankings and conversion tracking with live authorized data through HireOtto's hosted MCP connectors. Includes nine marketing skills.",
+  "version": "1.0.1",
   "author": {
     "name": "HireOtto",
     "url": "https://hireotto.com"
