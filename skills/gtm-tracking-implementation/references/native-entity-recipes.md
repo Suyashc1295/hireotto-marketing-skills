@@ -45,4 +45,12 @@ Lookup and regex table variables use type smm or remm, parameter input (template
 
 Native scalar parameter values are strings, including integer and boolean values; maps/lists use nested parameter objects. Use explicit entity_type and do not include export metadata, invented IDs, path or fingerprint in configuration. Fingerprint is a separate update argument. Verify built-in and named variable references and destination IDs.
 
+GA4 event parameter example verified by reading a saved draft tag. Add this object once to the gaawe tag parameter array after verifying the variable exists in this workspace. If the table exists, merge by parameter name and preserve unrelated entries. Replace the example name and variable together.
+
+```json
+{"type":"list","key":"eventSettingsTable","list":[{"type":"map","map":[{"type":"template","key":"parameter","value":"demo_type"},{"type":"template","key":"parameterValue","value":"{{DLV - demo_type}}"}]}]}
+```
+
+Read back the stored mapping. This verifies the configuration shape only. Runtime values and event receipt require separate QA.
+
 Lead/purchase planning: for purchase confirm success event, transaction_id, value/currency and items mapping where needed; prefer known-good inspected native parameter configuration. Do not claim ecommerce parameter combinations tested by the simple event fixtures. For GA4 import omit direct primary Ads tag for the same outcome; for direct Ads verify ID/label, linker and primary treatment. Never send sensitive personal data or invent enhanced-conversion mappings. Unknown native types, executable code, custom templates and server container mutations are outside initial scope. Server supported allowlists are broader than these tested recipes; use current tool diagnostics and do not bypass validators.
